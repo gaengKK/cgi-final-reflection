@@ -152,7 +152,7 @@ const vw=$('vw'),vt=$('vt'),pages=$('pages'),vlike=$('vlike');
 const hue=n=>(n*47+90)%360;
 const lines=(x,y,w,k)=>Array.from({length:k},(_,i)=>`<rect x="${x}" y="${y+i*6}" width="${i===k-1?w*.6:w}" height="2.4" rx="1" fill="#CFCFC8"/>`).join('');
 function coverG(n){const h=hue(n);return `<rect width="120" height="160" fill="hsl(${h} 22% 58%)"/><rect x="12" y="14" width="96" height="74" fill="hsl(${h} 26% 76%)"/><circle cx="${36+(n*13)%48}" cy="${36+(n*7)%36}" r="${10+n%12}" fill="hsl(${(h+50)%360} 30% 42%)"/><text x="12" y="122" font-size="28" font-weight="800" fill="#fff" font-family="Pretendard Variable,sans-serif">${pad(n)}</text><text x="12" y="141" font-size="8" fill="#fff" opacity=".85" font-family="sans-serif">PROCESS BOOK</text>`}
-const IMG={2:1,9:1};
+const IMG={2:1,8:1,9:1};
 function cover(n){return `<span class="cf">${IMG[n]?`<img src="books/${pad(n)}/thumb.jpg" alt="${pad(n)}번 표지" loading="lazy">`:`<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${pad(n)}번 표지">${coverG(n)}</svg>`}</span>`}
 function pageG(n,p){const h=hue(n);if(!p)return coverG(n);
   if(p===7)return `<rect width="120" height="160" fill="hsl(${h} 22% 58%)"/><rect x="12" y="132" width="40" height="2.4" fill="#fff" opacity=".7"/><rect x="12" y="138" width="28" height="2.4" fill="#fff" opacity=".5"/>`;
