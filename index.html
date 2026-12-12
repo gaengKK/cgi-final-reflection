@@ -124,7 +124,7 @@ textarea{resize:vertical;line-height:1.65}
 <script>
 {
 const N=32;
-const ROSTER=[['C243013','이서현'],['C246097','오명'],['C335220','양준서'],['C350034','이호정'],['C443018','정유진'],['C445013','심인후'],['C449015','이원지'],['C449024','조혜원'],['C552023','박소현'],['C600405','이효빈'],['C635106','김태림'],['C635176','사선진'],['C635257','윤예진'],['C635268','이다연'],['C635380','조어진'],['C635431','한승지'],['C635452','황이영'],['C635454','황지영'],['C646009','강다현'],['C646071','SONG YUHUI'],['C646075','신유주'],['C646077','양소빈'],['C646108','이시우'],['C646150','최민태'],['C646189','PIAO MEINA'],['C652007','구나영'],['C652018','김주하'],['C652026','박성윤'],['C652033','박지윤'],['C652036','신하윤'],['C652074','탁연서'],['C652078','홍예은']];
+const ROSTER=[['C243013','이서현'],['C246097','오명'],['C335220','양준서'],['C350034','이호정'],['C443018','정유진'],['C445013','심인후'],['C449015','이원지'],['C449024','조혜원'],['C552023','박소현'],['C600405','이효빈'],['C635106','김태림'],['C635176','사선진'],['C635257','윤예진'],['C635268','이다연'],['C635380','조어진'],['C635431','한승지'],['C635452','황이영'],['C635454','황지영'],['C646009','강다현'],['C646071','송우혜'],['C646075','신유주'],['C646077','양소빈'],['C646108','이시우'],['C646150','최민태'],['C646189','박미나'],['C652007','구나영'],['C652018','김주하'],['C652026','박성윤'],['C652033','박지윤'],['C652036','신하윤'],['C652074','탁연서'],['C652078','홍예은']];
 const names=ROSTER.map(r=>r[1]),ids=ROSTER.map(r=>r[0]);
 const KEY='cgi-final-2026-v2';
 // 구글시트 웹 앱 주소 (…/exec). 비어 있으면 시안 모드: 어디로도 보내지 않아요.
@@ -152,7 +152,7 @@ const vw=$('vw'),vt=$('vt'),pages=$('pages'),vlike=$('vlike');
 const hue=n=>(n*47+90)%360;
 const lines=(x,y,w,k)=>Array.from({length:k},(_,i)=>`<rect x="${x}" y="${y+i*6}" width="${i===k-1?w*.6:w}" height="2.4" rx="1" fill="#CFCFC8"/>`).join('');
 function coverG(n){const h=hue(n);return `<rect width="120" height="160" fill="hsl(${h} 22% 58%)"/><rect x="12" y="14" width="96" height="74" fill="hsl(${h} 26% 76%)"/><circle cx="${36+(n*13)%48}" cy="${36+(n*7)%36}" r="${10+n%12}" fill="hsl(${(h+50)%360} 30% 42%)"/><text x="12" y="122" font-size="28" font-weight="800" fill="#fff" font-family="Pretendard Variable,sans-serif">${pad(n)}</text><text x="12" y="141" font-size="8" fill="#fff" opacity=".85" font-family="sans-serif">PROCESS BOOK</text>`}
-const IMG={2:1,3:1,6:1,8:1,9:1,11:1,12:1,19:1,20:1,21:1,22:1,26:1,27:1,28:1,29:1,30:1};
+const IMG={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,20:1,21:1,22:1,24:1,26:1,27:1,28:1,29:1,30:1,31:1,32:1};
 function cover(n){return `<span class="cf">${IMG[n]?`<img src="books/${pad(n)}/thumb.jpg" alt="${pad(n)}번 표지" loading="lazy">`:`<svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${pad(n)}번 표지">${coverG(n)}</svg>`}</span>`}
 function pageG(n,p){const h=hue(n);if(!p)return coverG(n);
   if(p===7)return `<rect width="120" height="160" fill="hsl(${h} 22% 58%)"/><rect x="12" y="132" width="40" height="2.4" fill="#fff" opacity=".7"/><rect x="12" y="138" width="28" height="2.4" fill="#fff" opacity=".5"/>`;
