@@ -215,12 +215,12 @@ function vFb(){
   const chips=[...TIPS,'없음'].map(x=>`<button type="button" data-chip="${x}" aria-pressed="${S.tips.includes(x)}">${x}</button>`).join('');
   return {html:`<h1>수업은 어땠나요?</h1><p class="lead">다음 학기 수업을 고치는 데 그대로 씁니다.</p>
   <div class="q"><div class="qh"><b>프로젝트별 체감 난이도</b><small>1 쉬움 – 5 어려움</small></div>${d}</div>
-  <div class="q"><div class="qh"><b>가장 도움이 된 수업이나 활동은?</b><small>선택</small></div><input data-k="good" value="${esc(S.good)}" placeholder="예: 툴 실습, 실무 이야기, 개별 피드백 등"></div>
-  <div class="q"><div class="qh"><b>가장 막막했던 순간은 언제였나요?</b><small>선택</small></div><input data-k="hard" value="${esc(S.hard)}" placeholder="예: 툴 다루기, 아이디어 정하기, 마감 맞추기 등"></div>
+  <div class="q"><div class="qh"><b>가장 도움이 된 수업이나 활동은?</b></div><input data-k="good" value="${esc(S.good)}" placeholder="예: 툴 실습, 실무 이야기, 개별 피드백 등"></div>
+  <div class="q"><div class="qh"><b>가장 막막했던 순간은 언제였나요?</b></div><input data-k="hard" value="${esc(S.hard)}" placeholder="예: 툴 다루기, 아이디어 정하기, 마감 맞추기 등"></div>
   <div class="q"><div class="qh"><b>디자인 인사이트(팁) 중 실제로 써 본 것</b><small>모두 고르세요</small></div><div class="chips">${chips}</div></div>
   <div class="q"><div class="qh"><b>다음 학기에 수업 방식 하나만 바꿔본다면?</b></div><input data-k="change" value="${esc(S.change)}" placeholder="한 줄로 적어 주세요"></div>
-  <div class="q"><div class="qh"><b>선생님께 하고 싶은 말</b><small>선택</small></div><textarea data-k="note" rows="3">${esc(S.note)}</textarea></div>`,
-  next:{label:'제출하기',ok:BL.every((_,i)=>S.diff[i])&&S.change.trim(),hint:'난이도와 바꿔볼 점을 채우면 제출할 수 있어요'}};
+  <div class="q"><div class="qh"><b>선생님께 하고 싶은 말</b></div><textarea data-k="note" rows="3">${esc(S.note)}</textarea></div>`,
+  next:{label:'제출하기',ok:!!(BL.every((_,i)=>S.diff[i])&&S.good.trim()&&S.hard.trim()&&S.tips.length&&S.change.trim()&&S.note.trim()),hint:'모든 질문에 답하면 제출할 수 있어요'}};
 }
 function vDone(){
   const me=myBook(),first=(S.me||'').trim();
@@ -262,7 +262,7 @@ $('vx').addEventListener('click',closeV);
 vlike.addEventListener('click',()=>{like(vn);vLikeUpd()});
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')closeV()});
 
-function payload(){const o={'학번':ids[myBook()-1]||'','이름':S.me,'찜한 책 수':S.likes.length};
+function payload(){const o={'학번':ids[myBook()-1]||'','이름':S.me,'찜한 책 수':S.likes.length,'찜한 책':S.likes.slice().sort((a,b)=>a-b).map(n=>`${pad(n)} ${names[n-1]}`).join(', ')};
   S.picks.slice().sort((a,b)=>a-b).forEach((n,i)=>{o['고른 책'+(i+1)]=`${pad(n)} ${names[n-1]}`;o['훔치고 싶은 것'+(i+1)]=S.steal[n]||''});
   RUB.forEach((r,i)=>{o['자기평가_'+r[0]]=S.rub[i]||''});
   Object.assign(o,{'잘 만든 쪽':S.best.p,'잘 만든 이유':S.best.t,'아쉬운 쪽':S.worst.p,'고칠 것':S.worst.t});
@@ -289,7 +289,7 @@ document.addEventListener('click',e=>{
   else if(d.like){like(+d.like);const y=window.scrollY;render();window.scrollTo(0,y)}
   else if(d.pick){const n=+d.pick,i=S.picks.indexOf(n);if(i>=0)S.picks.splice(i,1);else if(S.picks.length<3)S.picks.push(n);save();const y=window.scrollY;render();window.scrollTo(0,y)}
   else if(d.set){setK(d.set,+d.v);for(const b of t.parentNode.children)b.setAttribute('aria-checked',String(b===t))}
-  else if(d.chip){const x=d.chip;if(x==='없음')S.tips=S.tips.includes('없음')?[]:['없음'];else S.tips=S.tips.includes(x)?S.tips.filter(v=>v!==x):[...S.tips.filter(v=>v!=='없음'),x];save();for(const b of t.parentNode.children)b.setAttribute('aria-pressed',String(S.tips.includes(b.dataset.chip)))}
+  else if(d.chip){const x=d.chip;if(x==='없음')S.tips=S.tips.includes('없음')?[]:['없음'];else S.tips=S.tips.includes(x)?S.tips.filter(v=>v!==x):[...S.tips.filter(v=>v!=='없음'),x];save();for(const b of t.parentNode.children)b.setAttribute('aria-pressed',String(S.tips.includes(b.dataset.chip)));updBar()}
   else if(d.go)go(d.go);
   else if(t.id==='fresh'){const me=S.me;S=blank();S.me=me;saved='';save();render()}
   else if(t.id==='restart'){S=blank();saved='';save();go('start')}
